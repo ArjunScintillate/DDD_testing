@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Brew & Beans Café | Premium Coffee & Community</title>
+    <meta name="description" content="Connect with Brew & Beans Café. Contact us for business inquiries, meet our team, follow us on social media, and join our newsletter for premium coffee updates.">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__brand">
+                    <h1 class="nav__logo">Brew & Beans Café</h1>
+                </div>
+                <button class="nav__toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav__menu">
+                    <li><a href="#welcome" class="nav__link">Home</a></li>
+                    <li><a href="#story" class="nav__link">Our Story</a></li>
+                    <li><a href="#drinks" class="nav__link">Signature Drinks</a></li>
+                    <li><a href="#why-choose" class="nav__link">Why Choose Us</a></li>
+                    <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
+                    <li><a href="#team" class="nav__link">Our Team</a></li>
+                    <li><a href="#visit" class="nav__link">Visit Us</a></li>
+                    <li><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Contact Hero Section -->
+        <section class="hero gradient-bg" id="contact-hero" data-animate="fade-in">
+            <div class="hero__container container">
+                <div class="hero__content">
+                    <h1 class="hero__title gradient-text" data-animate="fade-in-up">Connect with Brew & Beans Café</h1>
+                    <h2 class="hero__subtitle" data-animate="fade-in-up">Where Premium Coffee Meets Community Spirit</h2>
+                    <p class="hero__description" data-animate="fade-in-up">
+                        At Brew & Beans Café, we believe that great coffee creates great connections. Whether you're looking to partner with us, have questions about our premium offerings, or simply want to stay updated with our latest blends and community events, we're here to connect with you. Our dedicated team is passionate about fostering relationships that go beyond the perfect cup of coffee.
+                    </p>
+                    <p class="hero__description" data-animate="fade-in-up">
+                        Reach out to us through any of the channels below, and experience the warmth and quality that defines our café community. From business partnerships to casual inquiries, we welcome every opportunity to share our passion for exceptional coffee and meaningful connections.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Inquiries Form Section -->
+        <section class="section" id="business-inquiries" data-scroll>
+            <div class="container">
+                <div class="story__content">
+                    <h2 class="section-title gradient-text" data-animate="fade-in-up">Business Inquiries & Partnership</h2>
+                    <div class="story__text" data-animate="fade-in-up">
+                        <p class="story__paragraph">
+                            Interested in partnering with Brew & Beans Café? Whether you're looking to collaborate on events, wholesale our premium coffee beans, discuss catering services, or explore franchise opportunities, we're excited to hear from you. Our business development team specializes in creating mutually beneficial partnerships that strengthen our coffee community.
+                        </p>
+                        <p class="story__paragraph">
+                            We work with local businesses, event planners, corporate clients, and fellow coffee enthusiasts to bring our premium coffee experience to diverse settings. From office coffee services to wedding catering, from retail partnerships to community event sponsorships, we're always open to innovative collaboration opportunities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card" data-animate="fade-in-up">
+                    <form class="contact-form" action="/submit-business-inquiry" method="post">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="business-name">Business/Organization Name</label>
+                                <input type="text" id="business-name" name="business-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-name">Primary Contact Name</label>
+                                <input type="text" id="contact-name" name="contact-name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="business-email">Business Email</label>
+                                <input type="email" id="business-email" name="business-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="business-phone">Phone Number</label>
+                                <input type="tel" id="business-phone" name="business-phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inquiry-type">Type of Inquiry</label>
+                            <select id="inquiry-type" name="inquiry-type" required>
+                                <option value="">Select inquiry type</option>
+                                <option value="wholesale">Wholesale Coffee Beans</option>
+                                <option value="catering">Event Catering Services</option>
+                                <option value="corporate">Corporate Coffee Services</option>
+                                <option value="franchise">Franchise Opportunities</option>
+                                <option value="partnership">Business Partnership</option>
+                                <option value="event-collaboration">Event Collaboration</option>
+                                <option value="other">Other Business Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="business-message">Detailed Message</label>
+                            <textarea id="business-message" name="business-message" rows="6" required placeholder="Please provide details about your business inquiry, including timeline, scope, and any specific requirements..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget-range">Estimated Budget Range (Optional)</label>
+                            <select id="budget-range" name="budget-range">
+                                <option value="">Select budget range</option>
+                                <option value="under-500">Under $500</option>
+                                <option value="500-1000">$500 - $1,000</option>
+                                <option value="1000-5000">$1,000 - $5,000</option>
+                                <option value="5000-10000">$5,000 - $10,000</option>
+                                <option value="over-10000">Over $10,000</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary">Submit Business Inquiry</button>
+                            <button type="reset" class="btn btn--secondary">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Directory Section -->
+        <section class="section" id="team-directory" data-scroll>
+            <div class="container">
+                <h2 class="section-title gradient-text" data-animate="fade-in-up">Meet the Brew & Beans Café Team</h2>
+                <div class="story__text" data-animate="fade-in-up">
+                    <p class="story__paragraph">
+                        Behind every exceptional cup of coffee at Brew & Beans Café is our passionate team of coffee artisans, community builders, and hospitality experts. Each team member brings unique expertise and genuine enthusiasm for creating memorable coffee experiences. Get to know the faces behind your favorite café and don't hesitate to reach out to them directly for specialized assistance.
+                    </p>
+                </div>
+
+                <div class="team-grid" data-animate="fade-in-up">
+                    <div class="glass-card team-member">
+                        <div class="team-member__header">
+                            <h3 class="team-member__name">Sarah Chen</h3>
+                            <h4 class="team-member__title">Owner & Head Barista</h4>
+                        </div>
+                        <div class="team-member__content">
+                            <p class="team-member__bio">
+                                With over 15 years in the coffee industry, Sarah founded Brew & Beans Café with a vision to create a community hub centered around exceptional coffee. She's a certified Q Grader and holds advanced certifications from the Specialty Coffee Association. Sarah personally curates our bean selections and trains our barista team.
+                            </p>
+                            <div class="team-member__contact">
+                                <p><strong>Email:</strong> <a href="mailto:sarah@brewandbeanscare.com">sarah@brewandbeanscare.com</a></p>
+                                <p><strong>Specialties:</strong> Bean sourcing, barista training, community partnerships</p>
+                                <p><strong>Best time to reach:</strong> Tuesday - Thursday, 8:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card team-member">
+                        <div class="team-member__header">
+                            <h3 class="team-member__name">Marcus Rodriguez</h3>
+                            <h4 class="team-member__title">Operations Manager & Business Development</h4>
+                        </div>
+                        <div class="team-member__content">
+                            <p class="team-member__bio">
+                                Marcus oversees daily operations and leads our business development initiatives. With an MBA in Hospitality Management and 8 years of café management experience, he ensures smooth operations while identifying growth opportunities and partnership possibilities for the café.
+                            </p>
+                            <div class="team-member__contact">
+                                <p><strong>Email:</strong> <a href="mailto:marcus@brewandbeanscare.com">marcus@brewandbeanscare.com</a></p>
+                                <p><strong>Specialties:</strong> Business partnerships, wholesale accounts, operational efficiency</p>
+                                <p><strong>Best time to reach:</strong> Monday - Friday, 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card team-member">
+                        <div class="team-member__header">
+                            <h3 class="team-member__name">Emma Thompson</h3>
+                            <h4 class="team-member__title">Customer Experience Coordinator</h4>
+                        </div>
+                        <div class="team-member__content">
+                            <p class="team-member__bio">
+                                Emma is the heart of our customer service team, ensuring every visitor has an exceptional experience at Brew & Beans Café. She coordinates events, manages customer feedback, and leads our loyalty program. Her background in communications and event planning brings creativity to our community engagement.
+                            </p>
+                            <div class="team-member__contact">
+                                <p><strong>Email:</strong> <a href="mailto:emma@brewandbeanscare.com">emma@brewandbeanscare.com</a></p>
+                                <p><strong>Specialties:</strong> Event coordination, customer service, community programs</p>
+                                <p><strong>Best time to reach:</strong> Monday - Saturday, 10:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card team-member">
+                        <div class="team-member__header">
+                            <h3 class="team-member__name">David Park</h3>
+                            <h4 class="team-member__title">Head of Marketing & Social Media</h4>
+                        </div>
+                        <div class="team-member__content">
+                            <p class="team-member__bio">
+                                David crafts our brand story and manages our digital presence across all platforms. With a degree in Digital Marketing and 6 years of experience in the food & beverage industry, he creates engaging content that showcases our coffee culture and connects with our community online and offline.
+                            </p>
+                            <div class="team-member__contact">
+                                <p><strong>Email:</strong> <a href="mailto:david@brewandbeanscare.com">david@brewandbeanscare.com</a></p>
+                                <p><strong>Specialties:</strong> Brand marketing, social media, content creation, PR</p>
+                                <p><strong>Best time to reach:</strong> Tuesday - Friday, 11:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media Links Section -->
+        <section class="section gradient-bg" id="social-media" data-scroll>
+            <div class="container">
+                <div class="story__content">
+                    <h2 class="section-title gradient-text" data-animate="fade-in-up">Follow Our Coffee Journey</h2>
+                    <div class="story__text" data-animate="fade-in-up">
+                        <p class="story__paragraph">
+                            Stay connected with Brew & Beans Café through our social media channels and be part of our growing coffee community. From behind-the-scenes brewing techniques to customer spotlights, seasonal menu updates to community events, our social platforms offer an inside look at everything that makes our café special.
+                        </p>
+                        <p class="story__paragraph">
+                            Join thousands of coffee enthusiasts who follow us for daily inspiration, brewing tips, exclusive offers, and the latest updates from our café family. We love engaging with our community, sharing your coffee moments, and celebrating the connections that great coffee creates.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="social-media-grid" data-animate="fade-in-up">
+                    <div class="glass-card social-card">
+                        <div class="social-card__header">
+                            <h3 class="social-card__platform">Instagram</h3>
+                            <p class="social-card__handle">@brewandbeanscafe</p>
+                        </div>
+                        <div class="social-card__content">
+                            <p class="social-card__description">
+                                Beautiful coffee photography, daily specials, and behind-the-scenes moments from our café. Follow for visual inspiration and sneak peeks at new menu items.
+                            </p>
+                            <p class="social-card__stats">15.2K followers • Daily posts • Stories & Reels</p>
+                            <a href="https://instagram.com/brewandbeanscafe" class="btn btn--primary social-card__button" target="_blank" rel="noopener">Follow on Instagram</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card social-card">
+                        <div class="social-card__header">
+                            <h3 class="social-card__platform">Facebook</h3>
+                            <p class="social-card__handle">Brew & Beans Café</p>
+                        </div>
+                        <div class="social-card__content">
+                            <p class="social-card__description">
+                                Community updates, event announcements, customer reviews, and detailed posts about our coffee sourcing and brewing methods. Perfect for staying informed about café news.
+                            </p>
+                            <p class="social-card__stats">8.7K followers • Community-focused • Event updates</p>
+                            <a href="https://facebook.com/brewandbeanscafe" class="btn btn--primary social-card__button" target="_blank" rel="noopener">Like Our Page</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card social-card">
+                        <div class="social-card__header">
+                            <h3 class="social-card__platform">Twitter</h3>
+                            <p class="social-card__handle">@BrewBeansCafe</p>
+                        </div>
+                        <div class="social-card__content">
+                            <p class="social-card__description">
+                                Quick updates, coffee industry news, customer interactions, and real-time announcements. Great for immediate updates and engaging conversations about coffee culture.
+                            </p>
+                            <p class="social-card__stats">4.3K followers • Real-time updates • Industry insights</p>
+                            <a href="https://twitter.com/BrewBeansCafe" class="btn btn--primary social-card__button" target="_blank" rel="noopener">Follow on Twitter</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card social-card">
+                        <div class="social-card__header">
+                            <h3 class="social-card__platform">LinkedIn</h3>
+                            <p class="social-card__handle">Brew & Beans Café</p>
+                        </div>
+                        <div class="social-card__content">
+                            <p class="social-card__description">
+                                Professional updates, team spotlights, business partnerships, and industry thought leadership. Connect with us for business opportunities and professional networking.
+                            </p>
+                            <p class="social-card__stats">2.1K connections • Business focused • Partnership opportunities</p>
+                            <a href="https://linkedin.com/company/brewandbeanscafe" class="btn btn--primary social-card__button" target="_blank" rel="noopener">Connect on LinkedIn</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card social-card">
+                        <div class="social-card__header">
+                            <h3 class="social-card__platform">TikTok</h3>
+                            <p class="social-card__handle">@brewandbeanscafe</p>
+                        </div>
+                        <div class="social-card__content">
+                            <p class="social-card__description">
+                                Fun coffee-making videos, trending challenges with coffee themes, quick brewing tutorials, and entertaining content from our barista team. Perfect for coffee entertainment.
+                            </p>
+                            <p class="social-card__stats">12.8K followers • Creative videos • Trending content</p>
+                            <a href="https://tiktok.com/@brewandbeanscafe" class="btn btn--primary social-card__button" target="_blank" rel="noopener">Follow on TikTok</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card social-card">
+                        <div class="social-card__header">
+                            <h3 class="social-card__platform">YouTube</h3>
+                            <p class="social-card__handle">Brew & Beans Café</p>
+                        </div>
+                        <div class="social-card__content">
+                            <p class="social-card__description">
+                                In-depth brewing tutorials, coffee education videos, virtual café tours, and detailed reviews of our seasonal offerings. Subscribe for comprehensive coffee content.
+                            </p>
+                            <p class="social-card__stats">6.5K subscribers • Educational content • Weekly uploads</p>
+                            <a href="https://youtube.com/@brewandbeanscafe" class="btn btn--primary social-card__button" target="_blank" rel="noopener">Subscribe on YouTube</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup Section -->
+        <section class="section" id="newsletter" data-scroll>
+            <div class="container">
+                <div class="story__content">
+                    <h2 class="section-title gradient-text" data-animate="fade-in-up">Join the Brew & Beans Newsletter</h2>
+                    <div class="story__text" data-animate="fade-in-up">
+                        <p class="story__paragraph">
+                            Be the first to know about new coffee arrivals, exclusive member discounts, upcoming events, and insider brewing tips from our expert team. Our newsletter is crafted with the same attention to quality as our coffee – delivered fresh to your inbox twice a month with content that coffee enthusiasts actually want to read.
+                        </p>
+                        <p class="story__paragraph">
+                            Newsletter subscribers enjoy exclusive perks including early access to seasonal menu items, special member-only pricing, invitations to private tasting events, and detailed brewing guides that aren't available anywhere else. Join our community of over 3,000 coffee lovers who trust us to deliver premium content directly to their inbox.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="newsletter-benefits" data-animate="fade-in-up">
+                    <div class="story__highlights">
+                        <div class="highlight">
+                            <h3 class="highlight__title">Exclusive Offers</h3>
+                            <p>Member-only discounts, early bird pricing on events, and special seasonal promotions available only to newsletter subscribers.</p>
+                        </div>
+                        <div class="highlight">
+                            <h3 class="highlight__title">Coffee Education</h3>
+                            <p>Detailed brewing guides, coffee origin stories, and expert tips to elevate your home coffee experience from our certified baristas.</p>
+                        </div>
+                        <div class="highlight">
+                            <h3 class="highlight__title">First Access</h3>
+                            <p>Be among the first to try new menu items, seasonal blends, and limited-edition coffee releases before they're available to the general public.</p>
+                        </div>
+                        <div class="highlight">
+                            <h3 class="highlight__title">Event Invitations</h3>
+                            <p>Exclusive invitations to cupping sessions, coffee education workshops, and special community events hosted at our café.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card newsletter-form-container" data-animate="fade-in-up">
+                    <form class="newsletter-form" action="/subscribe-newsletter" method="post">
+                        <div class="newsletter-form__header">
+                            <h3 class="newsletter-form__title">Subscribe to Our Newsletter</h3>
+                            <p class="newsletter-form__subtitle">Join 3,000+ coffee enthusiasts receiving premium content</p>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="subscriber-first-name">First Name</label>
+                                <input type="text" id="subscriber-first-name" name="subscriber-first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subscriber-last-name">Last Name</label>
+                                <input type="text" id="subscriber-last-name" name="subscriber-last-name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subscriber-email">Email Address</label>
+                            <input type="email" id="subscriber-email" name="subscriber-email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="coffee-preferences">Coffee Preferences (Optional)</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="coffee-preferences" value="light-roast"> Light Roast
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="coffee-preferences" value="medium-roast"> Medium Roast
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="coffee-preferences" value="dark-roast"> Dark Roast
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="coffee-preferences" value="single-origin"> Single Origin
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="coffee-preferences" value="blends"> Coffee Blends
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="coffee-preferences" value="seasonal"> Seasonal Specials
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interests">What interests you most? (Optional)</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="interests" value="brewing-tips"> Brewing Tips & Tutorials
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="interests" value="new-products"> New Product Launches
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="interests" value="events"> Café Events & Workshops
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="interests" value="coffee-education"> Coffee Education & History
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="interests" value="community"> Community Stories
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="interests" value="sustainability"> Sustainability Initiatives
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="frequency">Email Frequency Preference</label>
+                            <select id="frequency" name="frequency">
+                                <option value="bi-weekly" selected>Twice a month (Recommended)</option>
+                                <option value="weekly">Weekly updates</option>
+                                <option value="monthly">Monthly digest</option>
+                                <option value="events-only">Event announcements only</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group consent">
+                            <label class="checkbox-item consent-checkbox">
+                                <input type="checkbox" name="consent" required>
+                                I agree to receive newsletters from Brew & Beans Café and understand I can unsubscribe at any time. I've read and accept the <a href="/privacy-policy" target="_blank">Privacy Policy</a>.
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary">Join Our Coffee Community</button>
+                        </div>
+
+                        <div class="newsletter-form__footer">
+                            <p>We respect your privacy. Unsubscribe at any time. No spam, just quality coffee content.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Information Summary Section -->
+        <section class="section gradient-bg" id="contact-summary" data-scroll>
+            <div class="container">
+                <h2 class="section-title gradient-text" data-animate="fade-in-up">Visit Brew & Beans Café</h2>
+                <div class="contact-summary-grid" data-animate="fade-in-up">
+                    <div class="glass-card contact-info">
+                        <h3 class="contact-info__title">Café Location</h3>
+                        <div class="contact-info__content">
+                            <p><strong>Address:</strong></p>
+                            <p>123 Coffee Street<br>
+                            Bean District, Coffee City 12345</p>
+                            <p><strong>Hours:</strong></p>
+                            <p>Monday - Friday: 6:00 AM - 8:00 PM<br>
+                            Saturday - Sunday: 7:00 AM - 9:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card contact-info">
+                        <h3 class="contact-info__title">Contact Details</h3>
+                        <div class="contact-info__content">
+                            <p><strong>Phone:</strong> <a href="tel:5551234brew">(555) 123-BREW</a></p>
+                            <p><strong>Email:</strong> <a href="mailto:hello@brewandbeanscare.com">hello@brewandbeanscare.com</a></p>
+                            <p><strong>General Inquiries:</strong> Available daily during café hours</p>
+                            <p><strong>Business Inquiries:</strong> Response within 24-48 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card contact-info">
+                        <h3 class="contact-info__title">Quick Actions</h3>
+                        <div class="contact-info__content">
+                            <div class="hero__buttons">
+                                <a href="tel:5551234brew" class="btn btn--primary">Call Now</a>
+                                <a href="mailto:hello@brewandbeanscare.com" class="btn btn--secondary">Send Email</a>
+                            </div>
+                            <p>For immediate assistance, call during café hours or visit us in person. Our team is always happy to help!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <h3 class="footer__logo">Brew & Beans Café</h3>
+                    <p class="footer__tagline">Where Premium Coffee Meets Community Spirit</p>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__section">
+                        <h4 class="footer__title">Quick Links</h4>
+                        <ul class="footer__list">
+                            <li><a href="#welcome" class="footer__link">Home</a></li>
+                            <li><a href="#story" class="footer__link">Our Story</a></li>
+                            <li><a href="#drinks" class="footer__link">Signature Drinks</a></li>
+                            <li><a href="#visit" class="footer__link">Visit Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__section">
+                        <h4 class="footer__title">Community</h4>
+                        <ul class="footer__list">
+                            <li><a href="#testimonials" class="footer__link">Testimonials</a></li>
+                            <li><a href="#team" class="footer__link">Our Team</a></li>
+                            <li><a href="#" class="footer__link">Events</a></li>
+                            <li><a href="#" class="footer__link">News</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__section">
+                        <h4 class="footer__title">Contact</h4>
+                        <ul class="footer__list">
+                            <li><a href="#contact" class="footer__link">Contact Form</a></li>
+                            <li><a href="tel:5551234brew" class="footer__link">(555) 123-BREW</a></li>
+                            <li><a href="mailto:hello@brewandbeanscare.com" class="footer__link">Email Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2024 Brew & Beans Café. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
