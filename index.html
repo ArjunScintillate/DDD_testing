@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Beans Café - Premium Coffee Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #F5E6D3;
+            --accent-color: #C85A3E;
+            --text-color: #2C1810;
+            --background-color: #FFFFFF;
+            --light-brown: #A0622D;
+            --cream: #FBF7F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            box-shadow: 0 2px 20px rgba(44, 24, 16, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--cream) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23C85A3E" opacity="0.1"/></svg>') repeat;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(200, 90, 62, 0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(200, 90, 62, 0.4);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .coffee-cup {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            background: var(--primary-color);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            margin: 0 auto;
+            animation: gentle-bounce 3s ease-in-out infinite;
+        }
+
+        .coffee-cup::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 60%;
+            height: 60%;
+            background: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .coffee-cup::after {
+            content: '';
+            position: absolute;
+            top: 30%;
+            right: -20%;
+            width: 80px;
+            height: 120px;
+            border: 20px solid var(--primary-color);
+            border-left: none;
+            border-radius: 0 50px 50px 0;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Difference Section */
+        .difference {
+            background: var(--cream);
+        }
+
+        .difference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .difference-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(44, 24, 16, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .difference-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .difference-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .difference-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Showcase Section */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .showcase-item {
+            position: relative;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .showcase-item:hover {
+            transform: scale(1.05);
+        }
+
+        .showcase-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(44, 24, 16, 0.8));
+            color: white;
+            padding: 2rem;
+        }
+
+        .showcase-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stories Section */
+        .stories {
+            background: var(--secondary-color);
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .story-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(44, 24, 16, 0.1);
+        }
+
+        .story-rating {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .story-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Journey Section */
+        .journey-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .journey-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .journey-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .journey-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Visit Section */
+        .visit {
+            background: var(--cream);
+        }
+
+        .visit-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .visit-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .visit-info p {
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(44, 24, 16, 0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        /* Connect Section */
+        .connect {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .connect .section-header h2,
+        .connect .section-header p {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .journey-content,
+            .visit-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .coffee-cup {
+                max-width: 300px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <a href="#" class="logo">Brew & Beans Café</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Brew & Beans Café</a></li>
+                <li><a href="#menu">Brew & Beans Café Menu</a></li>
+                <li><a href="#visit">Visit Brew & Beans Café</a></li>
+                <li><a href="#community">Brew & Beans Café Community</a></li>
+            </ul>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Welcome to Brew & Beans Café</h1>
+                        <p>Experience the perfect blend of premium coffee, artisanal pastries, and warm hospitality. Where every cup tells a story and every visit creates memories.</p>
+                        <a href="#visit" class="cta-button">Visit Our Café</a>
+                    </div>
+                    <div class="hero-image">
+                        <div class="coffee-cup"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="difference" class="difference">
+            <div class="container">
+                <div class="section-header">
+                    <h2>The Brew & Beans Café Difference</h2>
+                    <p>Discover what makes our café experience truly exceptional</p>
+                </div>
+                <div class="difference-grid">
+                    <div class="difference-card">
+                        <div class="difference-icon">☕</div>
+                        <h3>Premium Coffee Beans</h3>
+                        <p>Sourced directly from sustainable farms around the world, our beans are roasted in small batches to ensure maximum freshness and flavor.</p>
+                    </div>
+                    <div class="difference-card">
+                        <div class="difference-icon">👨‍🍳</div>
+                        <h3>Expert Baristas</h3>
+                        <p>Our skilled baristas are passionate about their craft, ensuring every cup is prepared with precision and artistry.</p>
+                    </div>
+                    <div class="difference-card">
+                        <div class="difference-icon">🏠</div>
+                        <h3>Cozy Atmosphere</h3>
+                        <p>Relax in our warm, inviting space designed for connection, productivity, and pure enjoyment.</p>
+                    </div>
+                    <div class="difference-card">
+                        <div class="difference-icon">🥐</div>
+                        <h3>Fresh Pastries</h3>
+                        <p>Baked fresh daily, our pastries and light meals perfectly complement our exceptional coffee offerings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="showcase" class="showcase">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Signature Brews & Beans Showcase</h2>
+                    <p>Explore our carefully curated selection of premium coffee experiences</p>
+                </div>
+                <div class="showcase-grid">
+                    <div class="showcase-item">
+                        <div class="showcase-content">
+                            <h3>Signature Espresso Blend</h3>
+                            <p>Rich, bold, and perfectly balanced</p>
+                        </div>
+                    </div>
+                    <div class="showcase-item">
+                        <div class="showcase-content">
+                            <h3>Single Origin Colombian</h3>
+                            <p>Smooth with notes of chocolate and caramel</p>
+                        </div>
+                    </div>
+                    <div class="showcase-item">
+                        <div class="showcase-content">
+                            <h3>Cold Brew Special</h3>
+                            <p>Smooth, refreshing, and never bitter</p>
+                        </div>
+                    </div>
+                    <div class="showcase-item">
+                        <div class="showcase-content">
+                            <h3>Artisan Latte Art</h3>
+                            <p>Beauty in every cup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stories" class="stories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Brew & Beans Café Community Stories</h2>
+                    <p>Hear what our beloved customers have to say about their experiences</p>
+                </div>
+                <div class="stories-grid">
+                    <div class="story-card">
+                        <div class="story-rating">★★★★★</div>
+                        <p class="story-text">"The best coffee experience in the city! The atmosphere is perfect for both work and relaxation. The baristas know their craft inside and out."</p>
+                        <p class="story-author">- Sarah Mitchell</p>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-rating">★★★★★</div>
+                        <p class="story-text">"Brew & Beans has become my second home. The community here is amazing, and the coffee is simply extraordinary. Highly recommended!"</p>
+                        <p class="story-author">- David Chen</p>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-rating">★★★★★</div>
+                        <p class="story-text">"From the moment you walk in, you feel welcomed. The attention to detail in every cup and the warm service make this place truly special."</p>
+                        <p class="story-author">- Maria Rodriguez</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="journey">
+            <div class="container">
+                <div class="journey-content">
+                    <div class="journey-text">
+                        <h2>From Cart to Café: Our Journey</h2>
+                        <p>What started as a small coffee cart has grown into a beloved community gathering place. Our journey is one of passion, dedication, and the unwavering belief that great coffee brings people together.</p>
+                        <p>Every step of our journey has been guided by our commitment to quality, community, and creating memorable experiences for every visitor who walks through our doors.</p>
+                    </div>
+                    <div class="journey-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>2018 - The Beginning</h4>
+                                <p>Started with a small coffee cart downtown</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>2020 - First Café</h4>
+                                <p>Opened our first brick-and-mortar location</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>2022 - Community Hub</h4>
+                                <p>Became a beloved community gathering place</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>2025 - Premium Experience</h4>
+                                <p>Elevated to premium coffee destination</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="visit" class="visit">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Visit Brew & Beans Café</h2>
+                    <p>We'd love to welcome you to our café for an unforgettable coffee experience</p>
+                </div>
+                <div class="visit-content">
+                    <div class="visit-info">
+                        <h3>Find Us</h3>
+                        <p>Located in the heart of the city, our café is easily accessible and offers a warm, welcoming environment for all coffee lovers.</p>
+                        <p><strong>Hours:</strong><br>
+                        Monday - Friday: 6:00 AM - 9:00 PM<br>
+                        Saturday - Sunday: 7:00 AM - 10:00 PM</p>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <strong>Address</strong><br>
+                                123 Coffee Street, Downtown District<br>
+                                City, State 12345
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <strong>Phone</strong><br>
+                                (555) 123-BREW
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <strong>Email</strong><br>
+                                hello@brewandbeancafe.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="connect" class="connect">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Connect with Brew & Beans Café</h2>
+                    <p>Stay connected with our community and be the first to know about new offerings, events, and special promotions</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                    <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Brew & Beans Café. All rights reserved. | Crafted with ❤️ and ☕</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.difference-card, .showcase-item, .story-card, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero section
+        const hero = document.querySelector('.hero');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            if (hero) {
+                hero.style.transform = `translateY(${rate}px)`;
+            }
+        });
+
+        // Coffee cup animation on hover
+        const coffeeCup = document.querySelector('.coffee-cup');
+        if (coffeeCup) {
+            coffeeCup.addEventListener('mouseenter', () => {
+                coffeeCup.style.transform = 'scale(1.05) rotate(5deg)';
+            });
+
+            coffeeCup.addEventListener('mouseleave', () => {
+                coffeeCup.style.transform = 'scale(1) rotate(0deg)';
+            });
+        }
+
+        // Showcase items hover effect
+        document.querySelectorAll('.showcase-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'scale(1.05) translateY(-5px)';
+            });
+
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'scale(1) translateY(0)';
+            });
+        });
+
+        // Timeline animation
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        // Social links hover effect
+        document.querySelectorAll('.social-link').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.transform = 'translateY(-3px) scale(1.1)';
+            });
+
+            link.addEventListener('mouseleave', () => {
+                link.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Page load animations
+        window.addEventListener('load', () => {
+            // Hero content animation
+            const heroText = document.querySelector('.hero-text');
+            const heroImage = document.querySelector('.hero-image');
+            
+            if (heroText && heroImage) {
+                heroText.style.opacity = '0';
+                heroImage.style.opacity = '0';
+                heroText.style.transform = 'translateY(30px)';
+                heroImage.style.transform = 'translateX(30px)';
+                
+                setTimeout(() => {
+                    heroText.style.transition = 'all 0.8s ease';
+                    heroImage.style.transition = 'all 0.8s ease 0.2s';
+                    heroText.style.opacity = '1';
+                    heroImage.style.opacity = '1';
+                    heroText.style.transform = 'translateY(0)';
+                    heroImage.style.transform = 'translateX(0)';
+                }, 100);
+            }
+        });
+
+        // Add loading animation to cards
+        const cards = document.querySelectorAll('.difference-card, .story-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 200 + (index * 100));
+        });
+    </script>
+</body>
+</html>
