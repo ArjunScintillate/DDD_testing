@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Beans Café</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B4513;
+            --secondary: #F5E6D3;
+            --accent: #C85A3E;
+            --text: #2C1810;
+            --background: #FFFFFF;
+            --orange-gradient: linear-gradient(135deg, #FF6B35 0%, #D84315 100%);
+            --brown-gradient: linear-gradient(135deg, #8B4513 0%, #5D2F02 100%);
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(139, 69, 19, 0.95);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo::before {
+            content: "☕";
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .order-btn {
+            background: var(--orange-gradient);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Left Column */
+        .left-column {
+            background: var(--brown-gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coffee-bg {
+            position: absolute;
+            top: 0;
+            right: -100px;
+            width: 600px;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="%23D4A574" opacity="0.3"/><circle cx="150" cy="150" r="8" fill="%23A0522D"/><circle cx="180" cy="180" r="6" fill="%23A0522D"/><circle cx="220" cy="160" r="7" fill="%23A0522D"/><circle cx="250" cy="200" r="9" fill="%23A0522D"/><circle cx="170" cy="220" r="5" fill="%23A0522D"/><circle cx="200" cy="250" r="8" fill="%23A0522D"/><circle cx="240" cy="240" r="6" fill="%23A0522D"/></svg>') no-repeat center;
+            background-size: contain;
+            opacity: 0.8;
+        }
+
+        .hero-content {
+            padding: 80px 60px;
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 900;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-title .accent-text {
+            color: #FF6B35;
+            display: block;
+        }
+
+        .hero-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .explore-btn {
+            background: var(--orange-gradient);
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Signature Blends Section */
+        .signature-section {
+            background: var(--secondary);
+            padding: 60px;
+        }
+
+        .signature-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .blends-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .blend-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(44, 24, 16, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .blend-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(44, 24, 16, 0.2);
+        }
+
+        .blend-image {
+            width: 100%;
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .blend-card:nth-child(1) .blend-image {
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+        }
+
+        .blend-card:nth-child(2) .blend-image {
+            background: linear-gradient(45deg, #D2691E, #CD853F);
+        }
+
+        .blend-card:nth-child(3) .blend-image {
+            background: linear-gradient(45deg, #228B22, #32CD32);
+        }
+
+        .blend-info {
+            padding: 20px;
+        }
+
+        .blend-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .blend-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .blend-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .blend-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .view-btn {
+            background: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background: #B8452F;
+        }
+
+        /* Right Column */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Philosophy Section */
+        .philosophy-section {
+            background: white;
+            padding: 40px;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .philosophy-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .philosophy-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .learn-more-btn {
+            background: var(--orange-gradient);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .learn-more-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Offer Section */
+        .offer-section {
+            background: var(--orange-gradient);
+            padding: 30px 40px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .offer-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .offer-subtitle {
+            font-size: 14px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .offer-code-btn {
+            background: white;
+            color: var(--accent);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .offer-code-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #2C1810;
+            color: white;
+            padding: 40px;
+            flex: 1;
+        }
+
+        .contact-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .contact-icon {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-section {
+            margin-top: 30px;
+        }
+
+        .social-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--accent);
+        }
+
+        .newsletter {
+            margin-top: 20px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .blends-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content,
+            .signature-section,
+            .philosophy-section,
+            .contact-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">Brew & Beans</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">HOME</a></li>
+                    <li><a href="#about">ABOUT US</a></li>
+                    <li><a href="#coffee">COFFEE</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                </ul>
+            </nav>
+            <button class="order-btn" onclick="scrollToOffer()">ORDER ONLINE ➤</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Left Column -->
+        <div class="left-column">
+            <div class="coffee-bg"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    CRAFTED COFFEE,<br>
+                    <span class="accent-text">VIBRANT COMMUNITY</span>
+                </h1>
+                <p class="hero-description">
+                    Experience the art of brewing in every cup. Locally sourced beans meet skilled baristas to create an unforgettable coffee journey.
+                </p>
+                <button class="explore-btn" onclick="scrollToMenu()">EXPLORE OUR MENU ➤</button>
+            </div>
+
+            <!-- Signature Blends Section -->
+            <div class="signature-section">
+                <h2 class="signature-title">OUR SIGNATURE BLENDS & BITES</h2>
+                <div class="blends-grid">
+                    <div class="blend-card">
+                        <div class="blend-image"></div>
+                        <div class="blend-info">
+                            <h3 class="blend-name">Velvet Espresso</h3>
+                            <p class="blend-description">Rich, full-bodied, and smooth. The perfect start to your day with notes of dark chocolate.</p>
+                            <div class="blend-footer">
+                                <span class="blend-price">$4.50</span>
+                                <button class="view-btn">VIEW DETAILS</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blend-card">
+                        <div class="blend-image"></div>
+                        <div class="blend-info">
+                            <h3 class="blend-name">Spiced Chai Latte</h3>
+                            <p class="blend-description">A warm aromatic blend of spices and creamy milk tea.</p>
+                            <div class="blend-footer">
+                                <span class="blend-price">$5.10</span>
+                                <button class="view-btn">VIEW DETAILS</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blend-card">
+                        <div class="blend-image"></div>
+                        <div class="blend-info">
+                            <h3 class="blend-name">Avocado Toast with Egg</h3>
+                            <p class="blend-description">Fresh avocado, perfectly egg, and sea salt on artisanal bread.</p>
+                            <div class="blend-footer">
+                                <span class="blend-price">$8.50</span>
+                                <button class="view-btn">VIEW DETAILS</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column">
+            <!-- Philosophy Section -->
+            <div class="philosophy-section">
+                <h2 class="philosophy-title">OUR BREWING PHILOSOPHY</h2>
+                <p class="philosophy-text">
+                    We believe in creating extraordinary moments through exceptional coffee, fostering genuine connections, quality, and community. Our coffee doesn't just serve drinks, our locally roasted coffee becomes your sanctuary.
+                </p>
+                <p class="philosophy-text">
+                    We meticulously select our beans from ethical farms where both people and planet thrive. Every cup tells a story, building and community one cup at a time.
+                </p>
+                <button class="learn-more-btn">LEARN MORE ABOUT US ➤</button>
+            </div>
+
+            <!-- Limited Time Offer -->
+            <div class="offer-section">
+                <div class="offer-badge">🧁</div>
+                <h3 class="offer-title">LIMITED-TIME OFFER: BUY 1 GET 1 FREE ON ALL PASTRIES!</h3>
+                <p class="offer-subtitle">*Valid through Sunday Dec 22nd • 9:00 - 5:00 • Dine-in only</p>
+                <button class="offer-code-btn">GET OFFER CODE</button>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h3 class="contact-title">FIND US & GET IN TOUCH</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Address: 123 Artisan Lane, Coffee City, CA 90210</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕒</span>
+                        <span>Hours: Mon-Fri: 7am-7pm | Sat-Sun: 8am-6pm</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>Phone: (555) 123-BREW</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span>Email: hello@brewandbeanscare.com</span>
+                    </div>
+                </div>
+
+                <div class="social-section">
+                    <h4 class="social-title">Brew & Beans</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📺</a>
+                    </div>
+                    <div class="newsletter">
+                        Newsletter updates: cafe news and special deals
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; font-size: 12px; opacity: 0.6;">
+                    © 2025 Brew & Beans Café • All rights reserved • Privacy Policy • Terms of Service
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Smooth scrolling functionality
+        function scrollToMenu() {
+            document.querySelector('.signature-section').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function scrollToOffer() {
+            document.querySelector('.offer-section').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(139, 69, 19, 0.98)';
+            } else {
+                header.style.background = 'rgba(139, 69, 19, 0.95)';
+            }
+        });
+
+        // Animate blend cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const blendCards = document.querySelectorAll('.blend-card');
+            blendCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Add hover effects to buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    button.style.transform = 'translateY(-2px)';
+                });
+                button.addEventListener('mouseleave', () => {
+                    button.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Mobile menu toggle (if needed)
+            const menuToggle = document.createElement('button');
+            menuToggle.innerHTML = '☰';
+            menuToggle.style.display = 'none';
+            menuToggle.style.background = 'none';
+            menuToggle.style.border = 'none';
+            menuToggle.style.color = 'white';
+            menuToggle.style.fontSize = '24px';
+            menuToggle.style.cursor = 'pointer';
+            
+            // Add responsive menu toggle for mobile
+            if (window.innerWidth <= 768) {
+                document.querySelector('.nav-container').appendChild(menuToggle);
+                menuToggle.style.display = 'block';
+            }
+        });
+
+        // Add interactive effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Parallax effect for coffee background
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const coffeeBg = document.querySelector('.coffee-bg');
+                if (coffeeBg) {
+                    coffeeBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+                }
+            });
+
+            // Typewriter effect for hero title
+            const heroTitle = document.querySelector('.hero-title');
+            const text = heroTitle.innerHTML;
+            heroTitle.innerHTML = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    heroTitle.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            };
+            
+            setTimeout(typeWriter, 1000);
+        });
+    </script>
+</body>
+</html>
