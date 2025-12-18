@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Beans Café</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B4513;
+            --secondary: #F5E6D3;
+            --accent: #C85A3E;
+            --text: #2C1810;
+            --background: #FFFFFF;
+            --light-brown: #A0522D;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #6B3410 100%);
+            padding: 1rem 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo::before {
+            content: "☕";
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .main-nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: #FFFFFF;
+        }
+
+        .order-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background: #B8472E;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(44, 24, 16, 0.7), rgba(44, 24, 16, 0.7)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%23654321" width="800" height="600"/><circle fill="%238B4513" cx="400" cy="300" r="150"/><ellipse fill="%23A0522D" cx="400" cy="280" rx="120" ry="100"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid white;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #B8472E;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--text);
+        }
+
+        /* Coffee Cup Animation */
+        .coffee-cup {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 30% 30%, #D2691E, #8B4513);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: steam 3s ease-in-out infinite;
+        }
+
+        .coffee-cup::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            animation: steamRise 2s ease-in-out infinite;
+        }
+
+        @keyframes steam {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-55%) scale(1.02); }
+        }
+
+        @keyframes steamRise {
+            0% { opacity: 0; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Craft Section */
+        .craft-section {
+            background: var(--secondary);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .craft-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .craft-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 2rem;
+        }
+
+        /* Featured Creations */
+        .featured-creations {
+            margin: 2rem 0;
+        }
+
+        .featured-creations h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .creations-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .creation-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .creation-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .creation-image {
+            height: 120px;
+            background: linear-gradient(45deg, var(--light-brown), var(--accent));
+            position: relative;
+        }
+
+        .creation-image::after {
+            content: '☕';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: white;
+        }
+
+        .creation-info {
+            padding: 1rem;
+        }
+
+        .creation-info h4 {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .creation-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-section {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .gathering {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .gathering-date {
+            background: var(--accent);
+            padding: 0.5rem;
+            border-radius: 50%;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .gathering-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .gathering-info p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Community Stories */
+        .community-stories {
+            background: var(--secondary);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .community-stories h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .story {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .story-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .story-author {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .main-nav.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content {
+                padding: 0 1rem;
+            }
+
+            .coffee-cup {
+                display: none;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                margin: 2rem auto;
+                padding: 0 1rem;
+            }
+
+            .craft-section {
+                padding: 2rem;
+            }
+
+            .creations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .craft-section {
+                padding: 1.5rem;
+            }
+
+            .sidebar-section {
+                padding: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                Brew & Beans Café
+            </div>
+            <nav class="main-nav" id="mainNav">
+                <a href="#home">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#about">About</a>
+                <a href="#events">Events</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="order-btn">Order Online</button>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Awaken Your Senses,<br>Boldly Crafted</h1>
+            <p>Experience the art of perfect brewing with our premium coffee blends, carefully crafted from bean to cup in the heart of our community.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Explore Our Blends</button>
+                <button class="btn-secondary">Visit Us</button>
+            </div>
+        </div>
+        <div class="coffee-cup"></div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="content-left">
+            <!-- Our Craft Section -->
+            <section class="craft-section">
+                <h2>Our Craft, Your Moment</h2>
+                <p>We believe in the power of a perfectly brewed cup. Our master baristas use only the finest beans, sourced from sustainable farms around the world. Each cup tells a story of dedication, craftsmanship, and the relentless pursuit of perfection.</p>
+                <p>From our signature roasting process to our innovative brewing techniques, every step is designed to awaken your senses and create moments of pure bliss.</p>
+            </section>
+
+            <!-- Featured Creations -->
+            <section class="featured-creations">
+                <h3>Featured Creations</h3>
+                <div class="creations-grid">
+                    <div class="creation-card">
+                        <div class="creation-image"></div>
+                        <div class="creation-info">
+                            <h4>Signature Blend</h4>
+                            <p>Rich, bold, perfectly balanced</p>
+                            <div class="price">$4.50</div>
+                        </div>
+                    </div>
+                    <div class="creation-card">
+                        <div class="creation-image"></div>
+                        <div class="creation-info">
+                            <h4>Cold Brew Delight</h4>
+                            <p>Smooth, refreshing, energizing</p>
+                            <div class="price">$5.25</div>
+                        </div>
+                    </div>
+                    <div class="creation-card">
+                        <div class="creation-image"></div>
+                        <div class="creation-info">
+                            <h4>Artisan Latte</h4>
+                            <p>Creamy, artistic, instagram-worthy</p>
+                            <div class="price">$5.75</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Upcoming Gatherings -->
+            <section class="sidebar-section">
+                <h3>Upcoming Gatherings</h3>
+                <div class="gathering">
+                    <div class="gathering-date">19</div>
+                    <div class="gathering-info">
+                        <h4>Coffee Tasting Workshop</h4>
+                        <p>Learn the art of coffee appreciation</p>
+                    </div>
+                </div>
+                <div class="gathering">
+                    <div class="gathering-date">22</div>
+                    <div class="gathering-info">
+                        <h4>Barista Skills Class</h4>
+                        <p>Master the perfect espresso</p>
+                    </div>
+                </div>
+                <div class="gathering">
+                    <div class="gathering-date">25</div>
+                    <div class="gathering-info">
+                        <h4>Community Meetup</h4>
+                        <p>Connect with fellow coffee lovers</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Community Stories -->
+            <section class="community-stories">
+                <h3>What Our Community Says</h3>
+                <div class="story">
+                    <div class="story-text">"This place has the best coffee in town. The atmosphere is perfect for both work and relaxation."</div>
+                    <div class="story-author">- Sarah M.</div>
+                </div>
+                <div class="story">
+                    <div class="story-text">"The baristas here are true artists. Every latte is a masterpiece!"</div>
+                    <div class="story-author">- Mike R.</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Visit Us</h4>
+                <p>123 Coffee Street<br>
+                Downtown District<br>
+                City, State 12345</p>
+                <p>Phone: (555) 123-BREW</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <a href="mailto:hello@brewbeans.com">hello@brewbeans.com</a>
+                <a href="tel:+15551234273">Call Us</a>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="YouTube">▶</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Stay updated with our latest blends and events</p>
+                <div style="margin-top: 1rem;">
+                    <input type="email" placeholder="Your email" style="padding: 0.5rem; border-radius: 5px; border: none; margin-right: 0.5rem;">
+                    <button style="padding: 0.5rem 1rem; background: var(--accent); color: white; border: none; border-radius: 5px; cursor: pointer;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header Background Change on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'linear-gradient(135deg, rgba(139, 69, 19, 0.95) 0%, rgba(107, 52, 16, 0.95) 100%)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, var(--primary) 0%, #6B3410 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all creation cards and sections
+        document.querySelectorAll('.creation-card, .craft-section, .sidebar-section').forEach(el => {
+            el.style.transform = 'translateY(30px)';
+            el.style.opacity = '0';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Order Online Button Functionality
+        document.querySelector('.order-btn').addEventListener('click', () => {
+            alert('Order online functionality would be implemented here!');
+        });
+
+        // Newsletter Subscription
+        document.querySelector('footer button').addEventListener('click', () => {
+            const email = document.querySelector('footer input[type="email"]').value;
+            if (email) {
+                alert(`Thank you for subscribing with ${email}!`);
+                document.querySelector('footer input[type="email"]').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+
+        // Add hover effects to creation cards
+        document.querySelectorAll('.creation-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.2)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.1)';
+            });
+        });
+    </script>
+</body>
+</html>
